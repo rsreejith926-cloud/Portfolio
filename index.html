@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sreejith – DevOps portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--ink:#15202b;--mute:#566474;--line:#c9d1da;--accent:#2740ff;--ok:#1f9d55;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1620;--panel:#162230;--ink:#e8edf3;--mute:#9aa7b5;--line:#2b3947;--accent:#8497ff;--ok:#45c77f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1620;--panel:#162230;--ink:#e8edf3;--mute:#9aa7b5;--line:#2b3947;--accent:#8497ff;--ok:#45c77f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+header{padding:28px 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:700 20px "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav a{margin-left:20px;color:var(--mute);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px}
+h1{font-size:clamp(38px,7vw,76px);font-weight:800;max-width:15ch}
+.lede{max-width:54ch;color:var(--mute);font-size:19px;margin:24px 0 0}
+.pipe{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.pipe li{position:relative;padding:28px 20px 0 0}
+.pipe li::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:var(--line)}
+.pipe li:last-child::before{right:20px}
+.dot{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--panel);border:2px solid var(--line);z-index:1;animation:pass .5s ease forwards;animation-delay:calc(var(--i)*.55s + .3s)}
+@keyframes pass{to{background:var(--ok);border-color:var(--ok)}}
+.pipe a{text-decoration:none;display:block}
+.pipe b{font:700 22px "Bricolage Grotesque",sans-serif;display:block}
+.pipe span{color:var(--mute);font-size:15px;display:block;margin-top:4px}
+.pipe a:hover b{color:var(--accent)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 40px;max-width:56ch}
+.stage{display:grid;grid-template-columns:200px 1fr;gap:12px 32px;padding:28px 0;border-top:1px dashed var(--line)}
+.stage:first-of-type{border-top:0}
+.stage h3{font-size:24px}
+.stage h3 small{display:block;font:500 15px "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0;margin-top:6px}
+.proj+.proj{margin-top:28px}
+.proj h4{margin:0;font:700 22px "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.proj p{margin:6px 0 12px;max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 12px;font-size:14px;color:var(--mute)}
+.proj .go{font-weight:600;color:var(--accent);text-underline-offset:4px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.skills h3{font-size:19px;margin-bottom:8px}
+.skills p{margin:0;color:var(--mute)}
+.about{display:grid;grid-template-columns:200px 1fr;gap:12px 32px}
+.about p{margin:0 0 14px;max-width:60ch}
+footer{padding:48px 0 64px;border-top:1px solid var(--line)}
+footer .big{font:800 clamp(26px,4vw,40px) "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;text-decoration:none}
+footer .big:hover{color:var(--accent)}
+footer p{color:var(--mute);margin:10px 0 0}
+.contact{list-style:none;margin:0;padding:0}
+.contact li{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;padding:14px 0;border-top:1px dashed var(--line)}
+.contact li:first-child{border-top:0;padding-top:0}
+.contact span{color:var(--mute)}
+.contact a{font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+.contact a:hover{color:var(--accent)}
+@media (max-width:760px){
+.contact li{grid-template-columns:1fr;gap:0}
+.wrap{padding:0 20px}.hero{padding:48px 0 40px}
+.pipe{grid-template-columns:1fr;margin-top:40px}
+.pipe li{padding:0 0 28px 40px}
+.pipe li::before{top:0;bottom:0;left:9px;right:auto;width:2px;height:auto}
+.pipe li:last-child::before{bottom:auto;height:30px}
+.dot{top:2px}
+.stage,.about{grid-template-columns:1fr}
+nav a:first-child{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none;background:var(--ok);border-color:var(--ok)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#top">Sreejith</a>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://github.com/rsreejith926-cloud">GitHub</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+<h1>I build the pipelines that carry code to production.</h1>
+<p class="lede">Software developer growing into DevOps. I automate with Python, provision on AWS, and ship through Jenkins and GitHub Actions. Six repositories below show how.</p>
+<ol class="pipe" aria-label="Delivery pipeline, one stage per group of projects">
+<li style="--i:0"><span class="dot"></span><a href="#automate"><b>Automate</b><span>Python scripts for routine ops work</span></a></li>
+<li style="--i:1"><span class="dot"></span><a href="#integrate"><b>Integrate</b><span>Jenkins build and test pipeline</span></a></li>
+<li style="--i:2"><span class="dot"></span><a href="#deliver"><b>Deliver</b><span>Two apps shipped through CI/CD</span></a></li>
+<li style="--i:3"><span class="dot"></span><a href="#run"><b>Run</b><span>AWS infrastructure and a live POS app</span></a></li>
+</ol>
+</div>
+</main>
+</div>
+
+<section id="projects">
+<div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Grouped by where they sit in the pipeline. Each links to its repository.</p>
+
+<div class="stage" id="automate">
+<h3>Automate<small>Remove manual steps</small></h3>
+<div>
+<div class="proj">
+<h4>Devops-python-automation</h4>
+<p>Python scripts that automate repetitive DevOps tasks.</p>
+<ul class="tags"><li>Python</li><li>Automation</li></ul>
+<a class="go" href="https://github.com/rsreejith926-cloud/Devops-python-automation">View on GitHub</a>
+</div>
+</div>
+</div>
+
+<div class="stage" id="integrate">
+<h3>Integrate<small>Build and test every change</small></h3>
+<div>
+<div class="proj">
+<h4>CICD-pipeline-jenkins</h4>
+<p>A Jenkins pipeline that builds and tests code on each commit, with shell scripts handling the steps.</p>
+<ul class="tags"><li>Jenkins</li><li>Shell</li><li>CI/CD</li></ul>
+<a class="go" href="https://github.com/rsreejith926-cloud/CICD-pipeline-jenkins">View on GitHub</a>
+</div>
+</div>
+</div>
+
+<div class="stage" id="deliver">
+<h3>Deliver<small>Get apps to users</small></h3>
+<div>
+<div class="proj">
+<h4>Swiggy-clone-CICD-pipeline</h4>
+<p>A CI/CD pipeline for a food-delivery app modelled on Swiggy.</p>
+<ul class="tags"><li>CI/CD</li><li>Shell</li><li>Docker</li></ul>
+<a class="go" href="https://github.com/rsreejith926-cloud/Swiggy-clone-CICD-pipeline">View on GitHub</a>
+</div>
+<div class="proj">
+<h4>Go-web-app</h4>
+<p>A Go web application with a container and Kubernetes delivery workflow around it.</p>
+<ul class="tags"><li>Go</li><li>Docker</li><li>GitHub Actions</li><li>Helm</li><li>Argo CD</li></ul>
+<a class="go" href="https://github.com/rsreejith926-cloud/Go-web-app">View on GitHub</a>
+</div>
+</div>
+</div>
+
+<div class="stage" id="run">
+<h3>Run<small>Infrastructure and live apps</small></h3>
+<div>
+<div class="proj">
+<h4>Aws-cloud-infra-setup</h4>
+<p>Shell scripts that set up AWS infrastructure: servers, networking and access.</p>
+<ul class="tags"><li>AWS</li><li>EC2</li><li>VPC</li><li>IAM</li></ul>
+<a class="go" href="https://github.com/rsreejith926-cloud/Aws-cloud-infra-setup">View on GitHub</a>
+</div>
+<div class="proj">
+<h4>Clodnative-Restaurant-POS</h4>
+<p>A restaurant point-of-sale app designed to run in the cloud.</p>
+<ul class="tags"><li>Web app</li><li>Cloud-native</li></ul>
+<a class="go" href="https://github.com/rsreejith926-cloud/Clodnative--Restaurant-POS">View on GitHub</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="wrap">
+<h2>Skills</h2>
+<p class="sub">The tools behind the projects above.</p>
+<div class="skills">
+<div><h3>Cloud and delivery</h3><p>AWS (EC2, S3, VPC, IAM), Docker, Jenkins, GitHub Actions</p></div>
+<div><h3>Languages</h3><p>Python, SQL, Shell</p></div>
+<div><h3>Backend</h3><p>Flask, FastAPI, SQLite, MySQL, Supabase</p></div>
+<div><h3>Everyday tools</h3><p>Git, Linux, PyInstaller</p></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="about">
+<h2>About</h2>
+<div>
+<p>I’m Sreejith, a software developer from Tamil Nadu, India. I graduated in June 2025 with a B.E. in Computer Engineering from GKM College of Engineering and Technology, Chennai.</p>
+<p>I interned as a Python developer at Krisc and have built billing and point-of-sale applications for Indian retail and service businesses. Now I’m focused on DevOps: automating how software is built, tested and deployed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="about">
+<h2>Contact</h2>
+<ul class="contact">
+<li><span>Email</span><a href="mailto:rsreejith926@gmail.com">rsreejith926@gmail.com</a></li>
+<li><span>Phone</span><a href="tel:+919677982942">9677982942</a></li>
+<li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sreejith1">linkedin.com/in/sreejith1</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<a class="big" href="https://github.com/rsreejith926-cloud">github.com/rsreejith926-cloud</a>
+<p>Read the code, open an issue, or follow along as I add projects.</p>
+</div>
+</footer>
+</body>
+</html>
